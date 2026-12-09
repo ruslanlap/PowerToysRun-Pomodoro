@@ -15,7 +15,7 @@
   ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   ![Maintenance](https://img.shields.io/maintenance/yes/2026)
-  [![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/9.0)
+  [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
   ![Version](https://img.shields.io/github/v/release/ruslanlap/PowerToysRun-Pomodoro)
   [![CI](https://img.shields.io/github/actions/workflow/status/ruslanlap/PowerToysRun-Pomodoro/build-and-release.yml?label=CI)](https://github.com/ruslanlap/PowerToysRun-Pomodoro/actions/workflows/build-and-release.yml)
   ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
@@ -63,14 +63,14 @@ Pomodoro is a plugin for [Microsoft PowerToys Run](https://github.com/microsoft/
 ## ⚡ Easy Install
 
 <div align="center">
-  <a href="https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/latest/download/Pomodoro-x64.zip">
-    <img src="https://img.shields.io/badge/⬇️_DOWNLOAD-POMODORO_PLUGIN-blue?style=for-the-badge&logo=github" alt="Download Pomodoro Plugin">
+  <a href="https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/latest">
+    <img src="https://img.shields.io/badge/Choose%20Release%20Package-x64%20or%20ARM64-blue?style=for-the-badge&logo=github" alt="Choose x64 or ARM64 release package">
   </a>
   
   <p>
     <b>Quick Installation Steps:</b><br>
-    1. Download using the button above<br>
-    2. Extract to <code>%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins\</code><br>
+    1. Download the x64 or ARM64 ZIP for your Windows device from the release page<br>
+    2. Extract its <code>Pomodoro</code> folder into <code>%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins\</code><br>
     3. Restart PowerToys<br>
     4. Start using with <code>Alt+Space</code> then type <code>pomodoro</code>
   </p>
@@ -103,12 +103,14 @@ Pomodoro is a plugin for [Microsoft PowerToys Run](https://github.com/microsoft/
 - [Microsoft PowerToys](https://github.com/microsoft/PowerToys/releases) installed
 - Windows 10 or later
 
+**Compatibility note:** [Issue #59](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/59) reports that plugin v1.2.4 fails to initialize with PowerToys v0.102.3290. The published [v1.2.5 release](https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/tag/v1.2.5) includes the [.NET 10 and PowerToys dependency update from PR #60](https://github.com/ruslanlap/PowerToysRun-Pomodoro/pull/60). The release package was built and its dependencies inspected, but startup inside PowerToys has not been confirmed. No broader PowerToys version range has been tested.
+
 ### 📥 Installation Steps
 
-1. Download the latest release from the [Releases page](https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/latest)
-2. Extract the ZIP file to:
+1. Download `Pomodoro-x64.zip` or `Pomodoro-ARM64.zip` for your device from the [latest release](https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/latest).
+2. Close PowerToys. If upgrading, replace the existing `Pomodoro` plugin folder. Extract the ZIP so the plugin is located at:
    ```
-   %LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins\
+   %LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins\Pomodoro\
    ```
 3. Restart PowerToys
 4. Open PowerToys Run and type `pomodoro` to access the plugin
@@ -164,14 +166,14 @@ All settings are stored securely in the PowerToys settings file.
    git clone https://github.com/ruslanlap/PowerToysRun-Pomodoro.git
    ```
 
-2. Open the solution in Visual Studio 2022 or later
+2. Install the .NET 10 SDK
 
 3. Build the solution:
    ```
    dotnet build Pomodoro/Pomodoro.sln
    ```
 
-4. Run the build-and-zip script to create installation packages:
+4. Run the build-and-zip script to create a local x64 package:
    ```
    ./build-and-zip.sh
    ```
@@ -360,7 +362,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 The Pomodoro plugin is built using:
 
-- C# and .NET 9
+- C# and .NET 10
 - WPF for the UI components
 - System.Timers.Timer for countdown functionality
 - Windows notification API for alerts
