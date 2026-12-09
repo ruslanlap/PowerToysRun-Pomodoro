@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <Platforms>x64;ARM64</Platforms>
     <PlatformTarget>$(Platform)</PlatformTarget>
@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="3.6.3" />
-    <PackageReference Include="System.IO.Abstractions" Version="21.0.29" />
     <!-- Wox.Plugin.Logger needs NLog at runtime; the transitive reference from
          the plugin project is not copied to the test output, so tests calling
          Query() fail with FileNotFoundException. Pin it explicitly. -->
