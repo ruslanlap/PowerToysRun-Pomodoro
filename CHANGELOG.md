@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.2.5](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.4...v1.2.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* align Pomodoro plugin with PowerToys .NET 10 host ([77249de](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/77249debac3dedc97e16fe86caef7b3ed35d811f))
+* align Pomodoro with PowerToys Run 0.102 runtime ([060b28b](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/060b28be96a14413c5c80f8155cbec3a164fdc1d))
+* use .NET 10 publish path in local packaging ([3769b0f](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/3769b0f030cf3d4b55e745bcc67b5632f6cd7ff6))
+
+
+### CI/CD
+
+* retain .NET 9 for template tests ([ec77068](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/ec77068eb1c379f5026176f638e48e9a9d61ac33))
+
+
+### Maintenance
+
+* **deps:** Bump Microsoft.NET.Test.Sdk from 18.10.1 to 18.12.0 ([#52](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/52)) ([0e869b2](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/0e869b269c130bed2282fde674bf7adaa576f14b))
+* **deps:** Bump NUnit3TestAdapter from 6.3.0 to 6.3.1 ([#53](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/53)) ([cb3365d](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/cb3365d053ef4cd18e996d34a7cf8b071b02cd1e))
+* **deps:** Bump NUnit3TestAdapter from 6.3.1 to 6.4.0 ([#57](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/57)) ([e0e3e42](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/e0e3e42ec0b089ab26c98c118565786332952317))
+* **deps:** Bump Verify.NUnit from 33.1.5 to 33.5.0 ([#54](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/54)) ([78f0fd0](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/78f0fd0ab9ff3f8cc67bd7b57af30f8d363c45a4))
+* **deps:** Bump Verify.NUnit from 33.5.0 to 33.7.2 ([#55](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/55)) ([2e645b0](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/2e645b031e9900d08ff9d4a1b201775b0becc42b))
+* **deps:** Bump Verify.NUnit from 33.7.2 to 33.8.0 ([#56](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/56)) ([5fc2ee9](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/5fc2ee9aba2172c309286fd03581b9dffbcd3b6d))
+* **deps:** Bump Verify.NUnit from 33.8.0 to 33.9.0 ([#58](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/58)) ([107e093](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/107e093801bd64ee5e55a6a08bd41735386a3317))
+
 ## [1.2.4](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.3...v1.2.4) (2026-11-15)
 
 
