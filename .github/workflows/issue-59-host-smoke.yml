@@ -1,0 +1,72 @@
+name: PowerToys 0.102 host smoke test
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/issue-59-host-smoke.yml'
+      - 'tests/HostSmoke/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install PowerToys 0.102.3290
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'PowerToysUserSetup-0.102.3290.0-x64.exe'
+          Invoke-WebRequest 'https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe' -OutFile $installer
+          $install = Start-Process $installer -ArgumentList '/install', '/quiet', '/norestart' -Wait -PassThru
+          if ($install.ExitCode -notin @(0, 3010)) { throw "PowerToys setup failed: $($install.ExitCode)" }
+          $hostDll = @("$env:LOCALAPPDATA\PowerToys", "$env:ProgramFiles\PowerToys") |
+            Where-Object { Test-Path $_ } |
+            ForEach-Object { Get-ChildItem $_ -Filter 'Wox.Plugin.dll' -Recurse -File } |
+            Select-Object -First 1
+          if (-not $hostDll) { throw 'Installed PowerToys Run Wox.Plugin.dll was not found' }
+          "HOST_DIR=$($hostDll.DirectoryName)" >> $env:GITHUB_ENV
+          Write-Host "PowerToys Run host: $($hostDll.FullName)"
+
+      - name: Build merged plugin and download v1.2.4
+        shell: pwsh
+        run: |
+          dotnet publish Pomodoro/Community.PowerToys.Run.Plugin.Pomodoro/Community.PowerToys.Run.Plugin.Pomodoro.csproj -c Release -r win-x64 -p:Platform=x64 -p:PlatformTarget=x64
+          if ($LASTEXITCODE -ne 0) { throw 'Plugin publish failed' }
+          $new = Resolve-Path 'Pomodoro/Community.PowerToys.Run.Plugin.Pomodoro/bin/x64/Release/net10.0-windows10.0.22621.0/win-x64/publish'
+          "NEW_PLUGIN=$new" >> $env:GITHUB_ENV
+          $oldZip = Join-Path $env:RUNNER_TEMP 'Pomodoro-x64.zip'
+          Invoke-WebRequest 'https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/download/v1.2.4/Pomodoro-x64.zip' -OutFile $oldZip
+          Expand-Archive $oldZip -DestinationPath (Join-Path $env:RUNNER_TEMP 'old-plugin')
+          "OLD_PLUGIN=$(Join-Path $env:RUNNER_TEMP 'old-plugin/Pomodoro')" >> $env:GITHUB_ENV
+
+      - name: Exercise PowerToys PluginPair load and Init
+        shell: pwsh
+        run: |
+          dotnet build tests/HostSmoke/HostSmoke.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'Smoke harness build failed' }
+          Write-Host '=== v1.2.4 comparison ==='
+          dotnet run --project tests/HostSmoke/HostSmoke.csproj -c Release --no-build -- "$env:HOST_DIR" "$env:OLD_PLUGIN"
+          Write-Host "v1.2.4 exit code: $LASTEXITCODE"
+          Write-Host '=== merged plugin ==='
+          dotnet run --project tests/HostSmoke/HostSmoke.csproj -c Release --no-build -- "$env:HOST_DIR" "$env:NEW_PLUGIN"
+          if ($LASTEXITCODE -ne 0) { throw 'Merged plugin did not initialize under the PowerToys 0.102 host assemblies' }
+
+      - name: Print PowerToys Run logs
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = Join-Path $env:LOCALAPPDATA 'Microsoft/PowerToys/PowerToys Run/Logs'
+          if (Test-Path $logs) {
+            Get-ChildItem $logs -Filter '*.txt' -Recurse -File |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 2 |
+              ForEach-Object { Write-Host "=== $($_.FullName) ==="; Get-Content $_.FullName -Tail 100 }
+          }
