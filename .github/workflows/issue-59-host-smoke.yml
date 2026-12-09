@@ -59,6 +59,35 @@ jobs:
           dotnet run --project tests/HostSmoke/HostSmoke.csproj -c Release --no-build -- "$env:HOST_DIR" "$env:NEW_PLUGIN"
           if ($LASTEXITCODE -ne 0) { throw 'Merged plugin did not initialize under the PowerToys 0.102 host assemblies' }
 
+      - name: Attempt standalone PowerToys Run startup
+        shell: pwsh
+        run: |
+          $runExe = Join-Path $env:HOST_DIR 'PowerToys.PowerLauncher.exe'
+          if (-not (Test-Path $runExe)) { throw 'PowerToys Run executable was not found' }
+          $pluginRoot = Join-Path $env:LOCALAPPDATA 'Microsoft/PowerToys/PowerToys Run/Plugins'
+          $logFile = Join-Path $env:LOCALAPPDATA "Microsoft/PowerToys/PowerToys Run/Logs/0.102.3290.0/$(Get-Date -Format yyyy-MM-dd).txt"
+          New-Item $pluginRoot -ItemType Directory -Force | Out-Null
+          foreach ($case in @(@('v1.2.4', $env:OLD_PLUGIN), @('merged', $env:NEW_PLUGIN))) {
+            $destination = Join-Path $pluginRoot 'Pomodoro'
+            if (Test-Path $destination) { Remove-Item $destination -Recurse -Force }
+            Copy-Item $case[1] $destination -Recurse
+            $before = if (Test-Path $logFile) { @(Get-Content $logFile).Count } else { 0 }
+            $run = Start-Process $runExe -WorkingDirectory $env:HOST_DIR -PassThru
+            Start-Sleep -Seconds 15
+            $run.Refresh()
+            if (-not $run.HasExited) { Stop-Process -Id $run.Id -Force; $run.WaitForExit(5000) | Out-Null }
+            $lines = if (Test-Path $logFile) { @(Get-Content $logFile | Select-Object -Skip $before) } else { @() }
+            Write-Host "=== $($case[0]) standalone startup (exit: $($run.ExitCode)) ==="
+            $lines | Select-String 'On Startup|Pomodoro|exception|error' | Select-Object -Last 25 | ForEach-Object { Write-Host $_.Line }
+            if (-not ($lines -match 'On Startup')) {
+              Write-Host 'INCONCLUSIVE: no PowerToys Run startup log on this hosted runner'
+            } elseif ($lines -match 'Total initialize cost for <Pomodoro>') {
+              Write-Host "PASS: $($case[0]) initialized during PowerToys Run startup"
+            } else {
+              throw "$($case[0]) did not initialize during PowerToys Run startup"
+            }
+          }
+
       - name: Print PowerToys Run logs
         if: always()
         shell: pwsh
