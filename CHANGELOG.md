@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.6](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.5...v1.2.6) (2026-12-09)
+
+
+### Documentation
+
+* clarify Pomodoro compatibility and installation ([bf5122c](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/bf5122c9178f02e6f2b6391661e16f867c6ebd28))
+* clarify Pomodoro compatibility and installation ([99f2b79](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/99f2b79fccdd3100d086276dc7214d93a5927b50))
+
 ## [1.2.5](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.4...v1.2.5) (2026-12-09)
 
 
