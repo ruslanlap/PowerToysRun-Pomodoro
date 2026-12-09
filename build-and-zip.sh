@@ -25,7 +25,7 @@ echo "📂 Copying published files to $DEST_DIR..."
 rm -rf "$DEST_DIR"
 mkdir -p "$DEST_DIR"
 # Копіюємо файли для x64 (за потреби можна зробити і для ARM64)
-PUBLISH_X64="$OUT_ROOT/x64/Release/net9.0-windows10.0.22621.0/win-x64/publish"
+PUBLISH_X64="$OUT_ROOT/x64/Release/net10.0-windows10.0.22621.0/win-x64/publish"
 cp -r "$PUBLISH_X64"/* "$DEST_DIR"
 
 # 4. Архівування файлів із папки DEST_DIR
@@ -37,7 +37,7 @@ zip -r "$ZIP_X64" "$DEST_DIR"/*
 # DEST_DIR_ARM64="./Pomodoro/Publish_ARM64"
 # rm -rf "$DEST_DIR_ARM64"
 # mkdir -p "$DEST_DIR_ARM64"
-# PUBLISH_ARM64="$OUT_ROOT/ARM64/Release/net9.0-windows10.0.22621.0/win-arm64/publish"
+# PUBLISH_ARM64="$OUT_ROOT/ARM64/Release/net10.0-windows10.0.22621.0/win-arm64/publish"
 # cp -r "$PUBLISH_ARM64"/* "$DEST_DIR_ARM64"
 # ZIP_ARM64="./Pomodoro-ARM64.zip"
 # zip -r "$ZIP_ARM64" "$DEST_DIR_ARM64"/*
