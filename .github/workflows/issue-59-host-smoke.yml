@@ -35,7 +35,7 @@ jobs:
           "HOST_DIR=$($hostDll.DirectoryName)" >> $env:GITHUB_ENV
           Write-Host "PowerToys Run host: $($hostDll.FullName)"
 
-      - name: Build merged plugin and download v1.2.4
+      - name: Build merged plugin and download release ZIPs
         shell: pwsh
         run: |
           dotnet publish Pomodoro/Community.PowerToys.Run.Plugin.Pomodoro/Community.PowerToys.Run.Plugin.Pomodoro.csproj -c Release -r win-x64 -p:Platform=x64 -p:PlatformTarget=x64
@@ -46,6 +46,11 @@ jobs:
           Invoke-WebRequest 'https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/download/v1.2.4/Pomodoro-x64.zip' -OutFile $oldZip
           Expand-Archive $oldZip -DestinationPath (Join-Path $env:RUNNER_TEMP 'old-plugin')
           "OLD_PLUGIN=$(Join-Path $env:RUNNER_TEMP 'old-plugin/Pomodoro')" >> $env:GITHUB_ENV
+          $releaseZip = Join-Path $env:RUNNER_TEMP 'Pomodoro-v1.2.5-x64.zip'
+          Invoke-WebRequest 'https://github.com/ruslanlap/PowerToysRun-Pomodoro/releases/download/v1.2.5/Pomodoro-x64.zip' -OutFile $releaseZip
+          Expand-Archive $releaseZip -DestinationPath (Join-Path $env:RUNNER_TEMP 'release-plugin')
+          if ((Get-Content (Join-Path $env:RUNNER_TEMP 'release-plugin/Pomodoro/plugin.json') | ConvertFrom-Json).Version -ne '1.2.5') { throw 'Downloaded release ZIP has an unexpected plugin version' }
+          "RELEASE_PLUGIN=$(Join-Path $env:RUNNER_TEMP 'release-plugin/Pomodoro')" >> $env:GITHUB_ENV
 
       - name: Exercise PowerToys PluginPair load and Init
         shell: pwsh
@@ -58,6 +63,9 @@ jobs:
           Write-Host '=== merged plugin ==='
           dotnet run --project tests/HostSmoke/HostSmoke.csproj -c Release --no-build -- "$env:HOST_DIR" "$env:NEW_PLUGIN"
           if ($LASTEXITCODE -ne 0) { throw 'Merged plugin did not initialize under the PowerToys 0.102 host assemblies' }
+          Write-Host '=== published v1.2.5 ZIP ==='
+          dotnet run --project tests/HostSmoke/HostSmoke.csproj -c Release --no-build -- "$env:HOST_DIR" "$env:RELEASE_PLUGIN"
+          if ($LASTEXITCODE -ne 0) { throw 'Published v1.2.5 ZIP did not initialize under the PowerToys 0.102 host assemblies' }
 
       - name: Attempt standalone PowerToys Run startup
         shell: pwsh
@@ -67,7 +75,7 @@ jobs:
           $pluginRoot = Join-Path $env:LOCALAPPDATA 'Microsoft/PowerToys/PowerToys Run/Plugins'
           $logFile = Join-Path $env:LOCALAPPDATA "Microsoft/PowerToys/PowerToys Run/Logs/0.102.3290.0/$(Get-Date -Format yyyy-MM-dd).txt"
           New-Item $pluginRoot -ItemType Directory -Force | Out-Null
-          foreach ($case in @(@('v1.2.4', $env:OLD_PLUGIN), @('merged', $env:NEW_PLUGIN))) {
+          foreach ($case in @(@('v1.2.4', $env:OLD_PLUGIN), @('merged', $env:NEW_PLUGIN), @('v1.2.5 release', $env:RELEASE_PLUGIN))) {
             $destination = Join-Path $pluginRoot 'Pomodoro'
             if (Test-Path $destination) { Remove-Item $destination -Recurse -Force }
             Copy-Item $case[1] $destination -Recurse
