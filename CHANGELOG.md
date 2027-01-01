@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.6](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.5...v1.2.6) (2027-01-01)
+
+
+### Documentation
+
+* clarify Pomodoro compatibility and installation ([bf5122c](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/bf5122c9178f02e6f2b6391661e16f867c6ebd28))
+* clarify Pomodoro compatibility and installation ([99f2b79](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/99f2b79fccdd3100d086276dc7214d93a5927b50))
+
+
+### Maintenance
+
+* **deps:** Bump FluentAssertions from 8.11.0 to 8.12.1 ([#68](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/68)) ([5e64237](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/5e642377805d7ea9ed1618ef24958693212ce2d9))
+* **deps:** Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 ([#67](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/67)) ([fa39697](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/fa39697c261ca7959ec693efbd2365f5c06f18ba))
+* **license:** update copyright year to 2027 ([#70](https://github.com/ruslanlap/PowerToysRun-Pomodoro/issues/70)) ([a7b3166](https://github.com/ruslanlap/PowerToysRun-Pomodoro/commit/a7b316618f01b0aa0d29720014534209c5750468))
+
 ## [1.2.5](https://github.com/ruslanlap/PowerToysRun-Pomodoro/compare/v1.2.4...v1.2.5) (2026-12-09)
 
 
